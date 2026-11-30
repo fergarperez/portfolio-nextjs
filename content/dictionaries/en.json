@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "Fernando Garfella · Full-stack developer",
+    "description": "Three AI micro-SaaS in production, built solo: from idea to design, from code to deployment and subscriptions."
+  },
+  "hero": {
+    "kicker": "Full-stack developer · Valencia, Spain",
+    "titleBefore": "I design, build and ship ",
+    "titleHighlight": "products",
+    "titleAfter": " from end to end.",
+    "subtitle": "Three AI micro-SaaS in production. Built solo: from idea to design, from code to deployment and subscriptions."
+  }
+}
