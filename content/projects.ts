@@ -1,0 +1,180 @@
+import type { Localized } from "@/lib/i18n";
+
+export type Plan = {
+  name: Localized;
+  /** Precio mensual en euros; `0` = gratis, `null` = a medida. */
+  monthlyPrice: number | null;
+  /** Límite o cuota incluida, si es pública. */
+  allowance?: Localized;
+};
+
+export type Metric = {
+  value: Localized;
+  label: Localized;
+};
+
+export type Project = {
+  slug: string;
+  index: string;
+  name: string;
+  url: string;
+  /** Año de lanzamiento. */
+  year: number;
+  tagline: Localized;
+  description: Localized;
+  features: Localized<string[]>;
+  plans: Plan[];
+  /** Vacío mientras no se confirme el stack de cada producto. */
+  stack: string[];
+  /** `null` mientras no se confirme que el repositorio es público. */
+  repoUrl: string | null;
+  /** Solo cifras ya publicadas en la web del producto. Nunca estimaciones. */
+  metrics: Metric[];
+};
+
+const same = (value: string): Localized => ({ es: value, en: value });
+
+const free = same("Free");
+
+// PENDIENTE: los años son provisionales hasta confirmar las fechas de lanzamiento.
+export const projects: Project[] = [
+  {
+    slug: "capystudy",
+    index: "01",
+    name: "CapyStudy",
+    url: "https://capystudy.com",
+    year: 2025,
+    tagline: {
+      es: "Convierte apuntes en material de estudio con IA.",
+      en: "Turns class notes into study material with AI.",
+    },
+    description: {
+      es: "Convierte apuntes y diapositivas en resúmenes, tests, preguntas abiertas corregidas por IA y flashcards 3D, con rachas y un ranking: CapyLeague.",
+      en: "Turns notes and slides into summaries, quizzes, AI-graded open questions and 3D flashcards, with streaks and a leaderboard: CapyLeague.",
+    },
+    features: {
+      es: [
+        "Resúmenes y tests",
+        "Preguntas abiertas corregidas por IA",
+        "Flashcards 3D",
+        "Rachas y ranking (CapyLeague)",
+      ],
+      en: [
+        "Summaries and quizzes",
+        "AI-graded open questions",
+        "3D flashcards",
+        "Streaks and leaderboard (CapyLeague)",
+      ],
+    },
+    plans: [
+      {
+        name: free,
+        monthlyPrice: 0,
+        allowance: { es: "2 documentos al mes", en: "2 documents per month" },
+      },
+      { name: { es: "Estudiante", en: "Student" }, monthlyPrice: 4.99 },
+    ],
+    stack: [],
+    repoUrl: null,
+    metrics: [
+      {
+        value: same("+100"),
+        label: { es: "estudiantes activos", en: "active students" },
+      },
+      {
+        value: { es: "+1.000", en: "1,000+" },
+        label: { es: "exámenes", en: "exams" },
+      },
+      {
+        value: { es: "4,9/5", en: "4.9/5" },
+        label: { es: "valoración", en: "rating" },
+      },
+    ],
+  },
+  {
+    slug: "fitcv",
+    index: "02",
+    name: "FitCV",
+    url: "https://fitcv.tech",
+    year: 2025,
+    tagline: {
+      es: "Análisis ATS de currículums con IA en 30 segundos.",
+      en: "AI-powered ATS résumé analysis in 30 seconds.",
+    },
+    description: {
+      es: "Analiza la compatibilidad de un currículum con los sistemas ATS: puntuación, keywords que faltan y acciones priorizadas. Sin registro, y el CV se borra al terminar.",
+      en: "Checks how well a résumé works with applicant tracking systems: score, missing keywords and prioritised actions. No sign-up, and the résumé is deleted afterwards.",
+    },
+    features: {
+      es: [
+        "Puntuación de compatibilidad",
+        "Keywords que faltan",
+        "Acciones priorizadas",
+        "Sin registro y con borrado del CV",
+      ],
+      en: [
+        "Compatibility score",
+        "Missing keywords",
+        "Prioritised actions",
+        "No sign-up, résumé deleted afterwards",
+      ],
+    },
+    plans: [
+      {
+        name: free,
+        monthlyPrice: 0,
+        allowance: { es: "3 análisis al mes", en: "3 analyses per month" },
+      },
+      { name: same("Premium"), monthlyPrice: 9 },
+      { name: same("Premium Pro"), monthlyPrice: 19 },
+    ],
+    stack: [],
+    repoUrl: null,
+    metrics: [],
+  },
+  {
+    slug: "reviewreply",
+    index: "03",
+    name: "ReviewReply",
+    url: "https://reviewreply.es",
+    year: 2026,
+    tagline: {
+      es: "Respuestas a reseñas de Google con IA.",
+      en: "AI-written replies to Google reviews.",
+    },
+    description: {
+      es: "Genera respuestas a reseñas de Google de hasta 400 caracteres, en cuatro tonos y con análisis de sentimiento. Gestiona varios negocios y tiene extensión de Chrome.",
+      en: "Generates replies to Google reviews of up to 400 characters, in four tones and with sentiment analysis. Handles multiple businesses and has a Chrome extension.",
+    },
+    features: {
+      es: [
+        "4 tonos de respuesta",
+        "Análisis de sentimiento",
+        "Varios negocios",
+        "Extensión de Chrome",
+      ],
+      en: [
+        "4 reply tones",
+        "Sentiment analysis",
+        "Multiple businesses",
+        "Chrome extension",
+      ],
+    },
+    plans: [
+      {
+        name: free,
+        monthlyPrice: 0,
+        allowance: { es: "10 créditos", en: "10 credits" },
+      },
+      { name: same("Starter"), monthlyPrice: 9 },
+      { name: same("Growth"), monthlyPrice: 29 },
+      { name: same("Agency"), monthlyPrice: null },
+    ],
+    stack: [],
+    repoUrl: null,
+    metrics: [],
+  },
+];
+
+export const getProject = (slug: string) =>
+  projects.find((project) => project.slug === slug);
