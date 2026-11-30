@@ -27,18 +27,18 @@ pago, despliegue y captación. Toda la estructura sirve a ese argumento. Sin sec
 
 ### Decisiones cerradas
 
-| Tema | Decisión |
-|---|---|
-| Objetivo | Empleo. Copy amplio de "desarrollador de producto", sin cerrarse a front/back |
-| Visual | Editorial oscuro premium |
-| Acento | Violeta eléctrico `#7C5CFF` |
-| Idioma | Bilingüe ES/EN con selector |
-| Interacción | Medio-alta. Sin WebGL, sin librerías de animación |
-| Estructura | Home + case study dedicado por proyecto |
-| Contacto | Formulario funcional con Resend → `fgarfella1@gmail.com` |
-| Incluye | Trayectoria (formación), CV en PDF, stack visual, foto real |
-| **Excluye** | Blog · sección "cómo trabajo" · proyectos de aprendizaje |
-| Dominio | Propio (nombre pendiente) |
+| Tema        | Decisión                                                                      |
+| ----------- | ----------------------------------------------------------------------------- |
+| Objetivo    | Empleo. Copy amplio de "desarrollador de producto", sin cerrarse a front/back |
+| Visual      | Editorial oscuro premium                                                      |
+| Acento      | Violeta eléctrico `#7C5CFF`                                                   |
+| Idioma      | Bilingüe ES/EN con selector                                                   |
+| Interacción | Medio-alta. Sin WebGL, sin librerías de animación                             |
+| Estructura  | Home + case study dedicado por proyecto                                       |
+| Contacto    | Formulario funcional con Resend → `fgarfella1@gmail.com`                      |
+| Incluye     | Trayectoria (formación), CV en PDF, stack visual, foto real                   |
+| **Excluye** | Blog · sección "cómo trabajo" · proyectos de aprendizaje                      |
+| Dominio     | Propio (nombre pendiente)                                                     |
 
 ### Stack del proyecto
 
@@ -51,11 +51,11 @@ App router en la raíz (sin `src/`), typed routes activas, sin `tailwind.config`
 
 ### Los tres productos
 
-| # | Producto | Qué hace | Planes |
-|---|---|---|---|
-| 01 | **CapyStudy** · [capystudy.com](https://capystudy.com) | Convierte apuntes y diapositivas en material de estudio con IA: resúmenes, tests, preguntas abiertas corregidas por IA, flashcards 3D, rachas y ranking (CapyLeague) | Free (2 docs/mes) · Estudiante **4,99 €/mes** |
-| 02 | **FitCV** · [fitcv.tech](https://fitcv.tech) | Análisis ATS de currículums con IA en 30 s: puntuación de compatibilidad, keywords que faltan y acciones priorizadas. Sin registro, el CV se borra al terminar | Free (3/mes) · Premium **9 €/mes** · Premium Pro **19 €/mes** |
-| 03 | **ReviewReply** · [reviewreply.es](https://reviewreply.es) | Respuestas a reseñas de Google con IA: 4 tonos, análisis de sentimiento, máx. 400 caracteres, multi-negocio y extensión de Chrome | Free (10 créditos) · Starter **9 €/mes** · Growth **29 €/mes** · Agency a medida |
+| #   | Producto                                                   | Qué hace                                                                                                                                                             | Planes                                                                           |
+| --- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 01  | **CapyStudy** · [capystudy.com](https://capystudy.com)     | Convierte apuntes y diapositivas en material de estudio con IA: resúmenes, tests, preguntas abiertas corregidas por IA, flashcards 3D, rachas y ranking (CapyLeague) | Free (2 docs/mes) · Estudiante **4,99 €/mes**                                    |
+| 02  | **FitCV** · [fitcv.tech](https://fitcv.tech)               | Análisis ATS de currículums con IA en 30 s: puntuación de compatibilidad, keywords que faltan y acciones priorizadas. Sin registro, el CV se borra al terminar       | Free (3/mes) · Premium **9 €/mes** · Premium Pro **19 €/mes**                    |
+| 03  | **ReviewReply** · [reviewreply.es](https://reviewreply.es) | Respuestas a reseñas de Google con IA: 4 tonos, análisis de sentimiento, máx. 400 caracteres, multi-negocio y extensión de Chrome                                    | Free (10 créditos) · Starter **9 €/mes** · Growth **29 €/mes** · Agency a medida |
 
 **Hilo conductor:** tres productos de IA con free tier, planes de pago y pasarela, lanzados en
 solitario. Es lo que sostiene el titular.
@@ -63,8 +63,8 @@ solitario. Es lo que sostiene el titular.
 ### Titular
 
 > **Kicker:** Desarrollador full-stack · Valencia, España
-> **H1:** Diseño, construyo y lanzo *productos* de principio a fin.
-> *(«productos» en Instrument Serif itálica violeta)*
+> **H1:** Diseño, construyo y lanzo _productos_ de principio a fin.
+> _(«productos» en Instrument Serif itálica violeta)_
 > **Sub:** Tres micro-SaaS con IA en producción. En solitario: de la idea al diseño, del código al
 > despliegue y a las suscripciones.
 
@@ -94,16 +94,18 @@ solitario. Es lo que sostiene el titular.
 **Verificación:** `/` redirige a `/es` o `/en` según el navegador; ambas cargan; `npm run build` pasa.
 
 ### 1.1 Dependencias y configuración
-- [ ] `npm i resend zod`
-- [ ] `next.config.ts` → `experimental: { viewTransition: true }`
-- [ ] `.env.example` versionado + `.env.local` local
+
+- [x] `npm i resend zod`
+- [x] `next.config.ts` → `experimental: { viewTransition: true }`
+- [x] `.env.example` versionado + `.env.local` local
       (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `NEXT_PUBLIC_SITE_URL`)
 
 ### 1.2 Sistema de diseño (`app/globals.css`)
-- [ ] Tokens de color en `@theme` de Tailwind v4 (no hay `tailwind.config`)
-- [ ] Escala tipográfica fluida con `clamp()`
-- [ ] Capa base: fondo, selección violeta, `:focus-visible`, hairlines de retícula
-- [ ] Utilidades de animación bajo `@media (prefers-reduced-motion: no-preference)`
+
+- [x] Tokens de color en `@theme` de Tailwind v4 (no hay `tailwind.config`)
+- [x] Escala tipográfica fluida con `clamp()`
+- [x] Capa base: fondo, selección violeta, `:focus-visible`, hairlines de retícula
+- [x] Utilidades de animación bajo `@media (prefers-reduced-motion: no-preference)`
 
 ```
 --color-ink-950 #08080A   fondo base        --color-fg      #ECECEF   texto
@@ -112,22 +114,25 @@ solitario. Es lo que sostiene el titular.
 --color-line    rgba(255,255,255,.07)       --color-accent-soft #A78BFA
 ```
 
-Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` *italic* (destacados) ·
+Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (destacados) ·
 `Geist_Mono` (etiquetas, numeración, precios).
 
 ### 1.3 Internacionalización
+
 - [ ] `proxy.ts` — ⚠️ **no** `middleware.ts`, renombrado en v16. Parser propio de
       `Accept-Language`, sin dependencias
 - [ ] `lib/dictionaries.ts` con `import 'server-only'`, `getDictionary()` y `hasLocale()`
 - [ ] `content/dictionaries/{es,en}.json`
 
 ### 1.4 Estructura de rutas
+
 - [ ] Crear `app/[lang]/layout.tsx` como **root layout** (`<html>` + `<body>`)
 - [ ] `generateStaticParams` → `[{lang:'es'},{lang:'en'}]` (sitio 100 % estático)
 - [ ] Borrar `app/layout.tsx` y `app/page.tsx` del scaffold
 - [ ] `app/[lang]/page.tsx` y `app/[lang]/not-found.tsx` mínimos
 
 ### 1.5 Contenido
+
 - [ ] `content/profile.ts` — bio, formación, stack, social, CV
 - [ ] `content/projects.ts` — los tres productos, copy ES + EN, planes, stack, enlaces
 
@@ -139,15 +144,17 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` *italic* (de
 **Verificación:** navegación entre `/es` y `/en` conserva la ruta; todo accesible con Tab.
 
 ### 2.1 Primitivas UI (`components/ui/`)
+
 - [ ] `Reveal` — entrada al viewport con `IntersectionObserver`, estado final visible por defecto
-- [ ] `SplitText` — revelado por palabras con *stagger*
+- [ ] `SplitText` — revelado por palabras con _stagger_
 - [ ] `Magnetic` — atracción sutil del cursor en los CTA
 - [ ] `Marquee` — cinta lenta del stack
 - [ ] `Kicker` — etiqueta mono de sección (`01 / TRABAJO`)
 - [ ] `LocalTime` — hora de Valencia en vivo, montada tras hidratar (evita desajuste SSR)
-- [ ] `CopyEmail` — copiar al portapapeles con estado *copiado*
+- [ ] `CopyEmail` — copiar al portapapeles con estado _copiado_
 
 ### 2.2 Chrome global (`components/chrome/`)
+
 - [ ] `SkipLink`
 - [ ] `Nav` fija que se compacta al hacer scroll
 - [ ] `LocaleSwitcher` — reescribe el primer segmento con `usePathname()`
@@ -166,14 +173,14 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` *italic* (de
 
 - [ ] 3.1 **Hero** — titular a `clamp(3rem,11vw,9rem)`, spotlight que sigue al cursor vía
       `--mx/--my` en `requestAnimationFrame`, píldora de disponibilidad con punto pulsante y hora
-      local, CTAs *Ver proyectos* / *Descargar CV*
+      local, CTAs _Ver proyectos_ / _Descargar CV_
 - [ ] 3.2 **Tira de datos** — solo hechos verificables, en mono
 - [ ] 3.3 **Work** — tres filas editoriales numeradas con hairlines; en hover, preview anclada al
       cursor y desplazamiento en X del título; en táctil degrada a tarjetas con imagen visible
 - [ ] 3.4 **About** — retrato real a dos columnas contra la retícula
 - [ ] 3.5 **Trayectoria** — timeline: DAW → UPV → lanzamiento de cada producto
 - [ ] 3.6 **Stack** — Frontend / Backend / Herramientas en píldoras + marquee
-- [ ] 3.7 **Contact** — email gigante con *copiar*, GitHub, LinkedIn
+- [ ] 3.7 **Contact** — email gigante con _copiar_, GitHub, LinkedIn
 
 ---
 
@@ -183,10 +190,12 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` *italic* (de
 **Verificación:** las 6 rutas (3 productos × 2 idiomas) renderizan; el título morfea al navegar.
 
 ### 4.1 Ruta
+
 - [ ] `app/[lang]/work/[slug]/page.tsx` con `generateStaticParams` y `generateMetadata`
 - [ ] `params` es **siempre** una `Promise` en v16 → `const { lang, slug } = await props.params`
 
 ### 4.2 Narrativa (misma para los tres)
+
 - [ ] Problema → Enfoque → **Decisiones técnicas** (cada una con su porqué y la alternativa
       descartada) → **Modelo de negocio** → Estado actual → **Qué haría distinto**
 - [ ] `PricingStrip` con los planes reales: demuestra que el proyecto llega hasta el cobro, no
@@ -195,6 +204,7 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` *italic* (de
 - [ ] `NextProject` al pie
 
 ### 4.3 Transición
+
 - [ ] `<ViewTransition name={`project-${slug}`}>` (importado de `react`) en la fila de Work y en el
       `<h1>` del case study
 
@@ -238,16 +248,16 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` *italic* (de
 
 No bloquea el desarrollo — se usan valores por defecto que luego se sustituyen en un solo archivo.
 
-| # | Qué | Bloquea | Valor provisional |
-|---|---|---|---|
-| 1 | **Problema técnico más difícil de cada producto** | El corazón de los case studies | Redactado desde lo observable en cada web, a revisar |
-| 2 | Año de lanzamiento de cada producto | Timeline y fichas | 2025 / 2026 estimados |
-| 3 | Nombre del dominio | Metadatos, OG, sitemap | `fernandogarfella.com` en variable de entorno |
-| 4 | Foto profesional → `public/` | Sección About | Placeholder |
-| 5 | CV en PDF → `public/cv/` | Botón de descarga | Placeholder |
-| 6 | Capturas/logos de los productos | Previews y case studies | Capturas de las webs públicas |
-| 7 | `RESEND_API_KEY` | Envío real del formulario | El form valida pero no envía |
-| 8 | ¿Los repos de los SaaS son públicos? | Enlaces GitHub ↗ | Se omite el enlace si no |
+| #   | Qué                                               | Bloquea                        | Valor provisional                                    |
+| --- | ------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
+| 1   | **Problema técnico más difícil de cada producto** | El corazón de los case studies | Redactado desde lo observable en cada web, a revisar |
+| 2   | Año de lanzamiento de cada producto               | Timeline y fichas              | 2025 / 2026 estimados                                |
+| 3   | Nombre del dominio                                | Metadatos, OG, sitemap         | `fernandogarfella.com` en variable de entorno        |
+| 4   | Foto profesional → `public/`                      | Sección About                  | Placeholder                                          |
+| 5   | CV en PDF → `public/cv/`                          | Botón de descarga              | Placeholder                                          |
+| 6   | Capturas/logos de los productos                   | Previews y case studies        | Capturas de las webs públicas                        |
+| 7   | `RESEND_API_KEY`                                  | Envío real del formulario      | El form valida pero no envía                         |
+| 8   | ¿Los repos de los SaaS son públicos?              | Enlaces GitHub ↗               | Se omite el enlace si no                             |
 
 ---
 
@@ -255,14 +265,14 @@ No bloquea el desarrollo — se usan valores por defecto que luego se sustituyen
 
 Verificados en `node_modules/next/dist/docs/`.
 
-| Cambio | Implicación |
-|---|---|
-| `params` / `searchParams` son **siempre** `Promise` | Sin acceso síncrono. `await props.params` en toda página y layout |
-| `middleware.ts` → **`proxy.ts`** | Runtime `nodejs` fijo; `edge` no soportado |
-| `priority` de `next/image` **deprecado** | Usar `loading="eager"` + `fetchPriority="high"` |
-| `next lint` **eliminado** | El script es `eslint` a secas |
-| Turbopack por defecto | Una config `webpack` haría fallar el build |
-| `scroll-behavior: smooth` ya no se fuerza | Añadir `data-scroll-behavior="smooth"` en `<html>` |
-| `PageProps<'/ruta'>` / `LayoutProps<'/ruta'>` globales | Tipado de rutas sin importar nada |
-| View Transitions | `experimental.viewTransition` + `ViewTransition` desde `react` |
-| Tailwind v4 sin `tailwind.config` | El tema se define en `@theme` dentro de `globals.css` |
+| Cambio                                                 | Implicación                                                       |
+| ------------------------------------------------------ | ----------------------------------------------------------------- |
+| `params` / `searchParams` son **siempre** `Promise`    | Sin acceso síncrono. `await props.params` en toda página y layout |
+| `middleware.ts` → **`proxy.ts`**                       | Runtime `nodejs` fijo; `edge` no soportado                        |
+| `priority` de `next/image` **deprecado**               | Usar `loading="eager"` + `fetchPriority="high"`                   |
+| `next lint` **eliminado**                              | El script es `eslint` a secas                                     |
+| Turbopack por defecto                                  | Una config `webpack` haría fallar el build                        |
+| `scroll-behavior: smooth` ya no se fuerza              | Añadir `data-scroll-behavior="smooth"` en `<html>`                |
+| `PageProps<'/ruta'>` / `LayoutProps<'/ruta'>` globales | Tipado de rutas sin importar nada                                 |
+| View Transitions                                       | `experimental.viewTransition` + `ViewTransition` desde `react`    |
+| Tailwind v4 sin `tailwind.config`                      | El tema se define en `@theme` dentro de `globals.css`             |
