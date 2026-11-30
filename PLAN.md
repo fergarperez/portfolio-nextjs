@@ -4,8 +4,8 @@
 > El plan completo con la justificación de cada decisión está en
 > `~/.claude/plans/ahora-estas-en-el-lucky-toucan.md`.
 
-**Estado global:** Fase 0 completada · Fase 1 en curso
-**Última actualización:** 2026-07-31
+**Estado global:** Fases 0 y 1 completadas · siguiente: Fase 2
+**Última actualización:** 2026-11-30
 
 ---
 
@@ -88,7 +88,7 @@ solitario. Es lo que sostiene el titular.
 
 ---
 
-## Fase 1 — Cimientos
+## Fase 1 — Cimientos ✅
 
 **Objetivo:** el sitio arranca bilingüe, con el sistema de diseño cargado y las rutas resolviendo.
 **Verificación:** `/` redirige a `/es` o `/en` según el navegador; ambas cargan; `npm run build` pasa.
@@ -109,32 +109,44 @@ solitario. Es lo que sostiene el titular.
 
 ```
 --color-ink-950 #08080A   fondo base        --color-fg      #ECECEF   texto
---color-ink-900 #0D0D10   superficie        --color-fg-dim  #8B8B96   secundario (7.4:1 → AA)
+--color-ink-900 #0D0D10   superficie        --color-fg-dim  #8B8B96   secundario (5.9:1 → AA)
 --color-ink-800 #141419   tarjetas          --color-accent  #7C5CFF   violeta
 --color-line    rgba(255,255,255,.07)       --color-accent-soft #A78BFA
 ```
+
+> Contraste: `accent` como texto pequeño no llega a AA sobre `ink-900`/`ink-800` (4.2–4.5:1). Para
+> texto pequeño usar `accent-soft`; sobre botones violeta, texto `ink-950` (4.6:1).
 
 Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (destacados) ·
 `Geist_Mono` (etiquetas, numeración, precios).
 
 ### 1.3 Internacionalización
 
-- [ ] `proxy.ts` — ⚠️ **no** `middleware.ts`, renombrado en v16. Parser propio de
+- [x] `proxy.ts` — ⚠️ **no** `middleware.ts`, renombrado en v16. Parser propio de
       `Accept-Language`, sin dependencias
-- [ ] `lib/dictionaries.ts` con `import 'server-only'`, `getDictionary()` y `hasLocale()`
-- [ ] `content/dictionaries/{es,en}.json`
+- [x] `lib/dictionaries.ts` con `import 'server-only'`, `getDictionary()` y `hasLocale()`
+- [x] `content/dictionaries/{es,en}.json`
 
 ### 1.4 Estructura de rutas
 
-- [ ] Crear `app/[lang]/layout.tsx` como **root layout** (`<html>` + `<body>`)
-- [ ] `generateStaticParams` → `[{lang:'es'},{lang:'en'}]` (sitio 100 % estático)
-- [ ] Borrar `app/layout.tsx` y `app/page.tsx` del scaffold
-- [ ] `app/[lang]/page.tsx` y `app/[lang]/not-found.tsx` mínimos
+- [x] Crear `app/[lang]/layout.tsx` como **root layout** (`<html>` + `<body>`)
+- [x] `generateStaticParams` → `[{lang:'es'},{lang:'en'}]` (sitio 100 % estático)
+- [x] Borrar `app/layout.tsx` y `app/page.tsx` del scaffold
+- [x] `app/[lang]/page.tsx` y `app/[lang]/not-found.tsx` mínimos
 
 ### 1.5 Contenido
 
-- [ ] `content/profile.ts` — bio, formación, stack, social, CV
-- [ ] `content/projects.ts` — los tres productos, copy ES + EN, planes, stack, enlaces
+- [x] `content/profile.ts` — bio, formación, stack, social, CV
+- [x] `content/projects.ts` — los tres productos, copy ES + EN, planes, stack, enlaces
+
+### Notas de la implementación
+
+- Idioma por defecto (sin cabecera o sin `es`/`en`): `es`.
+- `app/[lang]/[...rest]` hace que las URLs inexistentes usen el 404 localizado. Es la única ruta
+  dinámica; `/es` y `/en` son estáticas. El texto del 404 necesita JavaScript para pintarse.
+- Además de lo previsto: `server-only`, `typedRoutes: true` y arreglo de `npm run lint`
+  (ESLint 9 + `eslint-config-next` 16.2.12).
+- `npm audit` marca como crítica la versión de `next` instalada: valorar la actualización.
 
 ---
 
@@ -258,6 +270,8 @@ No bloquea el desarrollo — se usan valores por defecto que luego se sustituyen
 | 6   | Capturas/logos de los productos                   | Previews y case studies        | Capturas de las webs públicas                        |
 | 7   | `RESEND_API_KEY`                                  | Envío real del formulario      | El form valida pero no envía                         |
 | 8   | ¿Los repos de los SaaS son públicos?              | Enlaces GitHub ↗               | Se omite el enlace si no                             |
+| 9 | Stack de cada producto y stack propio (backend, herramientas) | Fichas y sección Stack | Vacío; en frontend, solo lo visible en este repo |
+| 10 | URL de LinkedIn y confirmar la de GitHub | Contacto y JSON-LD | LinkedIn vacío; GitHub deducido del remoto |
 
 ---
 
