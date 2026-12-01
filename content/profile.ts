@@ -53,15 +53,42 @@ export const profile: Profile = {
     {
       id: "frontend",
       label: { es: "Frontend", en: "Frontend" },
-      items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+      items: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "HTML5 Canvas",
+      ],
     },
-    { id: "backend", label: { es: "Backend", en: "Backend" }, items: [] },
-    { id: "tools", label: { es: "Herramientas", en: "Tools" }, items: [] },
+    {
+      id: "backend",
+      label: { es: "Backend", en: "Backend" },
+      items: [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "NeonDB",
+        "Prisma ORM",
+        "WebSockets",
+        "Clerk",
+        "C#",
+        "Java",
+        "Python",
+        "C / C++",
+      ],
+    },
+    {
+      id: "tools",
+      label: { es: "Herramientas", en: "Tools" },
+      items: ["Git", "Docker", "Linux", "Vercel", "n8n", "AWS"],
+    },
   ],
   social: {
     // PENDIENTE de confirmar (deducido del remoto de git).
     github: "https://github.com/fergarperez",
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/fernando-garfella",
   },
   cv: { es: null, en: null },
 };
