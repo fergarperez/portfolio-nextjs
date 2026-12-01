@@ -4,7 +4,7 @@
 > El plan completo con la justificación de cada decisión está en
 > `~/.claude/plans/ahora-estas-en-el-lucky-toucan.md`.
 
-**Estado global:** Fases 0 a 4 completadas · siguiente: Fase 5
+**Estado global:** Fases 0 a 5 completadas · siguiente: Fase 6
 **Última actualización:** 2026-12-02
 
 ---
@@ -298,15 +298,24 @@ CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-moti
 
 ---
 
-## Fase 5 — Formulario de contacto
+## Fase 5 — Formulario de contacto ✅
 
 **Verificación:** envío correcto; errores por campo; honeypot rechazado; `pending` visible; sin
 `RESEND_API_KEY` da error controlado sin romper el resto.
 
-- [ ] 5.1 `lib/actions.ts` — `'use server'`, validación Zod, honeypot + tiempo mínimo de relleno
-- [ ] 5.2 Envío con Resend
-- [ ] 5.3 Cliente con `useActionState(action, initialState)` → `[state, formAction, pending]`
-- [ ] 5.4 Accesibilidad: `aria-describedby` por campo, `aria-live="polite"` en el estado
+- [x] 5.1 `lib/actions.ts` — `'use server'`, validación Zod, honeypot + tiempo mínimo de relleno
+- [x] 5.2 Envío con Resend
+- [x] 5.3 Cliente con `useActionState(action, initialState)` → `[state, formAction, pending]`
+- [x] 5.4 Accesibilidad: `aria-describedby` por campo, `aria-live="polite"` en el estado
+
+### Notas de la implementación
+
+- `lib/contact.ts` (esquema Zod y tipos, compartidos), `lib/actions.ts` (`sendContact`) y `components/home/ContactForm.tsx`, integrado en la sección Contacto. Textos en el diccionario (`form`).
+- Los errores de validación viajan como códigos (`required`, `email`, `tooShort`, `tooLong`) y el cliente los traduce, así el servidor no depende del idioma.
+- Antispam: honeypot y tiempo mínimo de 3 s. Si salta, la acción responde _éxito_ sin enviar nada. La marca de tiempo se añade en el cliente al enviar (React reinicia el formulario tras cada envío, así que un input oculto se perdería).
+- Resend envía en texto plano, con `replyTo` al email del visitante. Remitente por defecto `onboarding@resend.dev`; con dominio propio, definir `CONTACT_FROM_EMAIL` (añadir a `.env.example` cuando se verifique el dominio).
+- Sin `RESEND_API_KEY` o `CONTACT_TO_EMAIL` devuelve el error controlado `unavailable` y no rompe nada.
+- Comprobado con un script contra la acción: honeypot, envío rápido, errores por campo y falta de clave. **No** probado: envío real con Resend (pendiente nº 7) ni el formulario en navegador (foco, lectores de pantalla).
 
 ---
 

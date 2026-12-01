@@ -87,5 +87,24 @@
     "different": "What I'd do differently",
     "plans": "Plans",
     "next": "Next project"
+  },
+  "form": {
+    "title": "Or write to me from here",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent. Thank you, I'll reply as soon as I can.",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "tooShort": "Tell me a bit more (at least 10 characters).",
+      "tooLong": "This is too long."
+    },
+    "failure": {
+      "unavailable": "The form isn't available right now. Please email me directly.",
+      "failed": "The message couldn't be sent. Try again or email me directly."
+    }
   }
 }

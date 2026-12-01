@@ -1,3 +1,4 @@
+import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Kicker } from "@/components/ui/Kicker";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,9 +8,11 @@ import type { Dictionary } from "@/lib/dictionaries";
 export function Contact({
   contact,
   footer,
+  form,
 }: {
   contact: Dictionary["contact"];
   footer: Dictionary["footer"];
+  form: Dictionary["form"];
 }) {
   const { social, email } = profile;
 
@@ -57,6 +60,11 @@ export function Contact({
                 LinkedIn ↗
               </a>
             )}
+          </div>
+
+          <div className="hairline-t mt-16 max-w-xl pt-12">
+            <h3 className="mb-8 text-heading font-medium">{form.title}</h3>
+            <ContactForm labels={form} />
           </div>
         </Reveal>
       </div>

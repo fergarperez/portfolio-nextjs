@@ -87,5 +87,24 @@
     "different": "Qué haría distinto",
     "plans": "Planes",
     "next": "Siguiente proyecto"
+  },
+  "form": {
+    "title": "O escríbeme desde aquí",
+    "name": "Nombre",
+    "email": "Email",
+    "message": "Mensaje",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "Mensaje enviado. Gracias, te responderé en cuanto pueda.",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Introduce un email válido.",
+      "tooShort": "Cuéntame un poco más (mínimo 10 caracteres).",
+      "tooLong": "Es demasiado largo."
+    },
+    "failure": {
+      "unavailable": "El formulario no está disponible ahora mismo. Escríbeme directamente por email.",
+      "failed": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por email."
+    }
   }
 }

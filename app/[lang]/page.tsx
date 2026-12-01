@@ -30,7 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <About lang={lang} about={dict.about} />
       <Journey lang={lang} journey={dict.journey} />
       <Stack lang={lang} stack={dict.stack} />
-      <Contact contact={dict.contact} footer={dict.footer} />
+      <Contact contact={dict.contact} footer={dict.footer} form={dict.form} />
     </main>
   );
 }
