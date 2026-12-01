@@ -9,5 +9,20 @@
     "titleHighlight": "productos",
     "titleAfter": " de principio a fin.",
     "subtitle": "Tres micro-SaaS con IA en producción. En solitario: de la idea al diseño, del código al despliegue y a las suscripciones."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "home": "Fernando Garfella, inicio",
+    "main": "Principal",
+    "language": "Idioma",
+    "work": "Trabajo",
+    "about": "Sobre mí",
+    "contact": "Contacto"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "localTime": "Hora local",
+    "copyEmail": "Copiar email",
+    "copiedEmail": "¡Copiado!"
   }
 }

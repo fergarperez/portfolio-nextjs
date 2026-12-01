@@ -45,11 +45,18 @@
   /* Animaciones: usar siempre con la variante `motion-safe:` */
   --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes fade-up {
     from {
       opacity: 0;
       transform: translateY(1rem);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
     }
   }
 
@@ -86,6 +93,25 @@
     html {
       scroll-behavior: smooth;
     }
+
+    /* Reveal: el estado por defecto es visible; JS marca `pending` solo fuera de pantalla */
+    [data-reveal] {
+      transition:
+        opacity 0.9s var(--ease-out-expo),
+        transform 0.9s var(--ease-out-expo);
+    }
+
+    [data-reveal="pending"] {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  /* El cursor propio sustituye al del sistema solo cuando está activo */
+  html[data-cursor="on"] body,
+  html[data-cursor="on"] a,
+  html[data-cursor="on"] button {
+    cursor: none;
   }
 }
 

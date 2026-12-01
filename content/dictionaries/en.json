@@ -9,5 +9,20 @@
     "titleHighlight": "products",
     "titleAfter": " from end to end.",
     "subtitle": "Three AI micro-SaaS in production. Built solo: from idea to design, from code to deployment and subscriptions."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Fernando Garfella, home",
+    "main": "Main",
+    "language": "Language",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "localTime": "Local time",
+    "copyEmail": "Copy email",
+    "copiedEmail": "Copied!"
   }
 }

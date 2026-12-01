@@ -9,7 +9,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { hero } = await getDictionary(lang);
 
   return (
-    <main className="shell flex flex-1 flex-col justify-center gap-8 py-24">
+    <main
+      id="main"
+      className="shell flex flex-1 flex-col justify-center gap-8 py-24"
+    >
       <p className="font-mono text-label text-fg-dim uppercase">
         {hero.kicker}
       </p>

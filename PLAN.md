@@ -4,8 +4,8 @@
 > El plan completo con la justificación de cada decisión está en
 > `~/.claude/plans/ahora-estas-en-el-lucky-toucan.md`.
 
-**Estado global:** Fases 0 y 1 completadas · siguiente: Fase 2
-**Última actualización:** 2026-11-30
+**Estado global:** Fases 0, 1 y 2 completadas · siguiente: Fase 3
+**Última actualización:** 2026-12-02
 
 ---
 
@@ -150,31 +150,38 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 ---
 
-## Fase 2 — Primitivas y chrome
+## Fase 2 — Primitivas y chrome ✅
 
 **Objetivo:** el marco del sitio y las piezas reutilizables de interacción.
 **Verificación:** navegación entre `/es` y `/en` conserva la ruta; todo accesible con Tab.
 
 ### 2.1 Primitivas UI (`components/ui/`)
 
-- [ ] `Reveal` — entrada al viewport con `IntersectionObserver`, estado final visible por defecto
-- [ ] `SplitText` — revelado por palabras con _stagger_
-- [ ] `Magnetic` — atracción sutil del cursor en los CTA
-- [ ] `Marquee` — cinta lenta del stack
-- [ ] `Kicker` — etiqueta mono de sección (`01 / TRABAJO`)
-- [ ] `LocalTime` — hora de Valencia en vivo, montada tras hidratar (evita desajuste SSR)
-- [ ] `CopyEmail` — copiar al portapapeles con estado _copiado_
+- [x] `Reveal` — entrada al viewport con `IntersectionObserver`, estado final visible por defecto
+- [x] `SplitText` — revelado por palabras con _stagger_
+- [x] `Magnetic` — atracción sutil del cursor en los CTA
+- [x] `Marquee` — cinta lenta del stack
+- [x] `Kicker` — etiqueta mono de sección (`01 / TRABAJO`)
+- [x] `LocalTime` — hora de Valencia en vivo, montada tras hidratar (evita desajuste SSR)
+- [x] `CopyEmail` — copiar al portapapeles con estado _copiado_
 
 ### 2.2 Chrome global (`components/chrome/`)
 
-- [ ] `SkipLink`
-- [ ] `Nav` fija que se compacta al hacer scroll
-- [ ] `LocaleSwitcher` — reescribe el primer segmento con `usePathname()`
-- [ ] `ScrollProgress` — barra violeta de 2 px
-- [ ] `Grain` — overlay `feTurbulence`, `opacity:.035`, `mix-blend-mode:overlay`
-- [ ] `Cursor` — punto + anillo; solo con `(pointer:fine)` y sin `prefers-reduced-motion`
-- [ ] `Footer`
-- [ ] Ensamblar todo en `app/[lang]/layout.tsx` + `data-scroll-behavior="smooth"` en `<html>`
+- [x] `SkipLink`
+- [x] `Nav` fija que se compacta al hacer scroll
+- [x] `LocaleSwitcher` — reescribe el primer segmento con `usePathname()`
+- [x] `ScrollProgress` — barra violeta de 2 px
+- [x] `Grain` — overlay `feTurbulence`, `opacity:.035`, `mix-blend-mode:overlay`
+- [x] `Cursor` — punto + anillo; solo con `(pointer:fine)` y sin `prefers-reduced-motion`
+- [x] `Footer`
+- [x] Ensamblar todo en `app/[lang]/layout.tsx` + `data-scroll-behavior="smooth"` en `<html>`
+
+### Notas de la implementación
+
+- `Reveal` solo oculta (`data-reveal="pending"`) lo que está fuera de pantalla tras hidratar; sin JS o con reduced-motion todo se ve.
+- `Cursor` oculta el cursor del sistema únicamente cuando se activa (`html[data-cursor="on"]`).
+- Nav y Footer reciben sus textos del diccionario (`nav`, `footer`); los enlaces apuntan a `#work`, `#about` y `#contact`, que se crean en la Fase 3. `<main id="main">` es el destino del `SkipLink`.
+- `npm run lint` y `npm run build` pasan. Pendiente de comprobar a mano en navegador: Tab, cambio de idioma y cursor.
 
 ---
 
