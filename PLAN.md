@@ -248,6 +248,52 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 ---
 
+## Fase 4b — Imágenes y vídeo de los proyectos
+
+**Objetivo:** enseñar los productos funcionando, no solo describirlos.
+**Verificación:** sin archivos, el sitio se ve exactamente igual que ahora; con archivos, nada rompe
+CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-motion`.
+
+### 4b.1 Modelo de datos
+
+- [ ] Tipo `Media` opcional en `content/projects.ts` (y en `content/labs.ts`):
+      `{ type: "image" | "video", src, poster?, width, height, alt: Localized }`
+- [ ] Campos separados: `cover` (hero del case study, preview de Work, OG) y `gallery`
+      (capturas ligadas a una decisión técnica)
+
+### 4b.2 Componente
+
+- [ ] `components/ui/ProjectMedia` — `next/image` para imágenes (AVIF/WebP, `sizes`,
+      `width`/`height` fijos para evitar CLS)
+- [ ] Vídeo: `<video muted loop playsinline preload="none">` con `poster`, carga perezosa por
+      `IntersectionObserver`, `autoplay` solo si no hay `prefers-reduced-motion` (si lo hay, se
+      queda el póster con botón de reproducir). Sin JS: póster estático
+- [ ] Marco consistente con el sistema de diseño (borde `line`, radio, `ink-800` de fondo)
+
+### 4b.3 Dónde se usa
+
+- [ ] Hero del case study, bajo el `<h1>`
+- [ ] Preview del hover en Work (sustituye a la tipográfica; en táctil, imagen visible en la tarjeta)
+- [ ] Capturas junto a cada decisión técnica
+- [ ] Miniatura en las tarjetas de _Más proyectos_
+- [ ] Reutilizar `cover` como base de `opengraph-image` (Fase 6)
+
+### 4b.4 Reglas y presupuesto
+
+- Si falta el archivo, no se pinta nada y el diseño actual se mantiene.
+- Solo capturas reales de las webs públicas, sin datos de usuarios ni de terceros. Nada de
+  pantallas maquetadas.
+- Vídeos de 5–15 s, MP4 y WebM, ≤ 1–2 MB cada uno, sin audio. Imágenes recortadas a 16:10.
+- `alt` en ES y EN para cada pieza.
+
+### 4b.5 Producción de los archivos (pendiente nº 6)
+
+- [ ] Decidir quién las produce: el autor (ShareX / OBS) o capturas con el navegador integrado
+      sobre las URLs públicas
+- [ ] Guardar en `public/projects/{slug}/`
+
+---
+
 ## Fase 5 — Formulario de contacto
 
 **Verificación:** envío correcto; errores por campo; honeypot rechazado; `pending` visible; sin
@@ -275,6 +321,7 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 - [ ] 7.1 `prefers-reduced-motion`: sin animaciones y contenido completo
 - [ ] 7.2 Recorrido completo con Tab, foco siempre visible
 - [ ] 7.3 Responsive 360 / 768 / 1440 / 2560 px, sin desbordes horizontales
+- [ ] 7.3b Con imágenes y vídeos cargados: sin CLS, vídeos detenidos con reduced-motion, pesos dentro de presupuesto
 - [ ] 7.4 `npm run build` limpio (typed routes activas) + `npm run lint`
 - [ ] 7.5 Lighthouse sobre `next start` — objetivo ≥ 95 en las cuatro categorías
 - [ ] 7.6 `/sitemap.xml`, `/robots.txt` y las rutas `opengraph-image` devuelven contenido válido
@@ -286,18 +333,18 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 No bloquea el desarrollo — se usan valores por defecto que luego se sustituyen en un solo archivo.
 
-| #   | Qué                                                           | Bloquea                        | Valor provisional                                    |
-| --- | ------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
-| 1   | **Problema técnico más difícil de cada producto**             | El corazón de los case studies | Redactado desde lo observable en cada web, a revisar |
-| 2   | Año de lanzamiento de cada producto                           | Timeline y fichas              | 2025 / 2026 estimados                                |
-| 3   | Nombre del dominio                                            | Metadatos, OG, sitemap         | `fernandogarfella.com` en variable de entorno        |
-| 4   | Foto profesional → `public/`                                  | Sección About                  | Placeholder                                          |
-| 5   | CV en PDF → `public/cv/`                                      | Botón de descarga              | Placeholder                                          |
-| 6   | Capturas/logos de los productos                               | Previews y case studies        | Capturas de las webs públicas                        |
-| 7   | `RESEND_API_KEY`                                              | Envío real del formulario      | El form valida pero no envía                         |
-| 8   | ¿Los repos de los SaaS son públicos?                          | Enlaces GitHub ↗               | Se omite el enlace si no                             |
-| 9   | Stack de cada producto y stack propio (backend, herramientas) | Fichas y sección Stack         | Vacío; en frontend, solo lo visible en este repo     |
-| 10  | URL de LinkedIn y confirmar la de GitHub                      | Contacto y JSON-LD             | LinkedIn vacío; GitHub deducido del remoto           |
+| #   | Qué                                                           | Bloquea                        | Valor provisional                                         |
+| --- | ------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------- |
+| 1   | **Problema técnico más difícil de cada producto**             | El corazón de los case studies | Redactado desde lo observable en cada web, a revisar      |
+| 2   | Año de lanzamiento de cada producto                           | Timeline y fichas              | 2025 / 2026 estimados                                     |
+| 3   | Nombre del dominio                                            | Metadatos, OG, sitemap         | `fernandogarfella.com` en variable de entorno             |
+| 4   | Foto profesional → `public/`                                  | Sección About                  | Placeholder                                               |
+| 5   | CV en PDF → `public/cv/`                                      | Botón de descarga              | Placeholder                                               |
+| 6   | Capturas y vídeos cortos de los productos (ver Fase 4b)       | Previews y case studies        | Capturas de las webs públicas; sin ellos no se pinta nada |
+| 7   | `RESEND_API_KEY`                                              | Envío real del formulario      | El form valida pero no envía                              |
+| 8   | ¿Los repos de los SaaS son públicos?                          | Enlaces GitHub ↗               | Se omite el enlace si no                                  |
+| 9   | Stack de cada producto y stack propio (backend, herramientas) | Fichas y sección Stack         | Vacío; en frontend, solo lo visible en este repo          |
+| 10  | URL de LinkedIn y confirmar la de GitHub                      | Contacto y JSON-LD             | LinkedIn vacío; GitHub deducido del remoto                |
 
 ---
 
