@@ -290,7 +290,11 @@ CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-moti
 
 - [ ] Decidir quién las produce: el autor (ShareX / OBS) o capturas con el navegador integrado
       sobre las URLs públicas
-- [ ] Guardar en `public/projects/{slug}/`
+- [x] Estructura creada en `public/` (con `.gitkeep`; se pueden borrar al añadir archivos):
+      `projects/{slug}/` (`cover.webp`, `poster.webp`, `demo.mp4`, `demo.webm`, `shot-NN.webp`),
+      `cv/` (`cv-es.pdf`, `cv-en.pdf`) y `me/` (`portrait.webp`). Nombres en minúsculas y con
+      guiones. Los SVG del scaffold de Next se han eliminado
+- [ ] Guardar los archivos reales en esas carpetas
 
 ---
 
