@@ -62,5 +62,12 @@
     "kicker": "Contact",
     "title": "Let's talk.",
     "lead": "I'm looking for my first opportunity on a team. Write to me."
+  },
+  "more": {
+    "kicker": "More projects",
+    "title": "Three more, to see the code.",
+    "lead": "Smaller projects with a public repository. The three SaaS above are the main work.",
+    "demo": "Demo",
+    "code": "Code"
   }
 }

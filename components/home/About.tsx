@@ -15,7 +15,7 @@ export function About({
     <section id="about" className="hairline-t scroll-mt-24">
       <div className="shell grid gap-12 py-24 sm:py-32 lg:grid-cols-2 lg:gap-0">
         <Reveal className="lg:pr-16">
-          <Kicker index="02">{about.kicker}</Kicker>
+          <Kicker index="03">{about.kicker}</Kicker>
           <h2 className="mt-4 text-title font-medium">{about.title}</h2>
           <p className="mt-8 max-w-[52ch] text-lead text-fg-dim">
             {profile.bio[lang]}

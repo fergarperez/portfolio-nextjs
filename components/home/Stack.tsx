@@ -20,7 +20,7 @@ export function Stack({
     <section className="hairline-t">
       <div className="shell py-24 sm:py-32">
         <Reveal>
-          <Kicker index="04">{stack.kicker}</Kicker>
+          <Kicker index="05">{stack.kicker}</Kicker>
           <h2 className="mt-4 mb-12 max-w-[18ch] text-title font-medium">
             {stack.title}
           </h2>

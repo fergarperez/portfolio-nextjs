@@ -34,7 +34,7 @@ export function Journey({
     <section className="hairline-t">
       <div className="shell py-24 sm:py-32">
         <Reveal>
-          <Kicker index="03">{journey.kicker}</Kicker>
+          <Kicker index="04">{journey.kicker}</Kicker>
           <h2 className="mt-4 mb-16 max-w-[18ch] text-title font-medium">
             {journey.title}
           </h2>

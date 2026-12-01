@@ -17,7 +17,7 @@ export function Contact({
     <section id="contact" className="hairline-t scroll-mt-24">
       <div className="shell py-24 sm:py-32">
         <Reveal>
-          <Kicker index="05">{contact.kicker}</Kicker>
+          <Kicker index="06">{contact.kicker}</Kicker>
           <h2 className="mt-4 text-title font-medium">{contact.title}</h2>
           <p className="mt-6 max-w-[48ch] text-lead text-fg-dim">
             {contact.lead}

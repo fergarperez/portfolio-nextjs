@@ -27,18 +27,18 @@ pago, despliegue y captación. Toda la estructura sirve a ese argumento. Sin sec
 
 ### Decisiones cerradas
 
-| Tema        | Decisión                                                                      |
-| ----------- | ----------------------------------------------------------------------------- |
-| Objetivo    | Empleo. Copy amplio de "desarrollador de producto", sin cerrarse a front/back |
-| Visual      | Editorial oscuro premium                                                      |
-| Acento      | Violeta eléctrico `#7C5CFF`                                                   |
-| Idioma      | Bilingüe ES/EN con selector                                                   |
-| Interacción | Medio-alta. Sin WebGL, sin librerías de animación                             |
-| Estructura  | Home + case study dedicado por proyecto                                       |
-| Contacto    | Formulario funcional con Resend → `fgarfella1@gmail.com`                      |
-| Incluye     | Trayectoria (formación), CV en PDF, stack visual, foto real                   |
-| **Excluye** | Blog · sección "cómo trabajo" · proyectos de aprendizaje                      |
-| Dominio     | Propio (nombre pendiente)                                                     |
+| Tema        | Decisión                                                                                     |
+| ----------- | -------------------------------------------------------------------------------------------- |
+| Objetivo    | Empleo. Copy amplio de "desarrollador de producto", sin cerrarse a front/back                |
+| Visual      | Editorial oscuro premium                                                                     |
+| Acento      | Violeta eléctrico `#7C5CFF`                                                                  |
+| Idioma      | Bilingüe ES/EN con selector                                                                  |
+| Interacción | Medio-alta. Sin WebGL, sin librerías de animación                                            |
+| Estructura  | Home + case study dedicado por proyecto                                                      |
+| Contacto    | Formulario funcional con Resend → `fgarfella1@gmail.com`                                     |
+| Incluye     | Trayectoria (formación), CV en PDF, stack visual, foto real                                  |
+| **Excluye** | Blog · sección "cómo trabajo" · proyectos de aprendizaje (salvo los 3 demostrables de abajo) |
+| Dominio     | Propio (nombre pendiente)                                                                    |
 
 ### Stack del proyecto
 
@@ -209,6 +209,7 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 - **About:** el retrato es un placeholder con el monograma "fg" (pendiente nº 4).
 - **Trayectoria:** la formación va primero y sin fechas (no hay confirmadas); los lanzamientos se ordenan por año provisional.
 - **Stack:** los grupos sin elementos no se pintan (pendiente nº 9).
+- **Más proyectos (añadido):** sección secundaria `components/home/MoreProjects.tsx` con `content/labs.ts`: SubTracker, Excalidraw Mini y YouTube Video Downloader. Tarjeta con descripción, stack (extraído de su `package.json`/código) y enlaces; sin case study. Los kickers de la home pasan a 01–06. **Pendiente:** URLs de demo (ahora `null`, no se pinta el enlace) y confirmar el repo de excalidraw-mini (URL supuesta; no tiene remoto git local) y la descripción de "tiempo real".
 - La tira de datos son cuatro hechos verificables (3 productos en producción, 3 con planes de pago, 1 desarrollador, Valencia). Sin cifras de uso.
 - `npm run lint` y `npm run build` pasan. Pendiente de revisar a mano: responsive 360→2560 px, reduced-motion y hover/táctil.
 
