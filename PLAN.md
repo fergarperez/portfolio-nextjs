@@ -4,7 +4,7 @@
 > El plan completo con la justificación de cada decisión está en
 > `~/.claude/plans/ahora-estas-en-el-lucky-toucan.md`.
 
-**Estado global:** Fases 0, 1 y 2 completadas · siguiente: Fase 3
+**Estado global:** Fases 0 a 3 completadas · siguiente: Fase 4
 **Última actualización:** 2026-12-02
 
 ---
@@ -185,21 +185,32 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 ---
 
-## Fase 3 — Home
+## Fase 3 — Home ✅
 
 **Objetivo:** la página que decide si siguen leyendo.
 **Verificación:** responsive 360→2560 px; legible sin JS; sin animaciones con reduced-motion.
 
-- [ ] 3.1 **Hero** — titular a `clamp(3rem,11vw,9rem)`, spotlight que sigue al cursor vía
+- [x] 3.1 **Hero** — titular a `clamp(3rem,11vw,9rem)`, spotlight que sigue al cursor vía
       `--mx/--my` en `requestAnimationFrame`, píldora de disponibilidad con punto pulsante y hora
       local, CTAs _Ver proyectos_ / _Descargar CV_
-- [ ] 3.2 **Tira de datos** — solo hechos verificables, en mono
-- [ ] 3.3 **Work** — tres filas editoriales numeradas con hairlines; en hover, preview anclada al
+- [x] 3.2 **Tira de datos** — solo hechos verificables, en mono
+- [x] 3.3 **Work** — tres filas editoriales numeradas con hairlines; en hover, preview anclada al
       cursor y desplazamiento en X del título; en táctil degrada a tarjetas con imagen visible
-- [ ] 3.4 **About** — retrato real a dos columnas contra la retícula
-- [ ] 3.5 **Trayectoria** — timeline: DAW → UPV → lanzamiento de cada producto
-- [ ] 3.6 **Stack** — Frontend / Backend / Herramientas en píldoras + marquee
-- [ ] 3.7 **Contact** — email gigante con _copiar_, GitHub, LinkedIn
+- [x] 3.4 **About** — retrato real a dos columnas contra la retícula
+- [x] 3.5 **Trayectoria** — timeline: DAW → UPV → lanzamiento de cada producto
+- [x] 3.6 **Stack** — Frontend / Backend / Herramientas en píldoras + marquee
+- [x] 3.7 **Contact** — email gigante con _copiar_, GitHub, LinkedIn
+
+### Notas de la implementación
+
+- Componentes en `components/home/`; textos nuevos en los diccionarios (`facts`, `work`, `about`, `journey`, `stack`, `contact`).
+- **Hero:** el botón _Descargar CV_ solo aparece cuando `profile.cv[lang]` no es `null` (pendiente nº 5).
+- **Work:** la preview del hover es tipográfica (nombre, enlace y planes), sin imagen, porque aún no hay capturas (pendiente nº 6). Las filas enlazan a `/{lang}/work/{slug}`, que se crea en la Fase 4 (hasta entonces dan 404 localizado).
+- **About:** el retrato es un placeholder con el monograma "fg" (pendiente nº 4).
+- **Trayectoria:** la formación va primero y sin fechas (no hay confirmadas); los lanzamientos se ordenan por año provisional.
+- **Stack:** los grupos sin elementos no se pintan (pendiente nº 9).
+- La tira de datos son cuatro hechos verificables (3 productos en producción, 3 con planes de pago, 1 desarrollador, Valencia). Sin cifras de uso.
+- `npm run lint` y `npm run build` pasan. Pendiente de revisar a mano: responsive 360→2560 px, reduced-motion y hover/táctil.
 
 ---
 
@@ -267,18 +278,18 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 No bloquea el desarrollo — se usan valores por defecto que luego se sustituyen en un solo archivo.
 
-| #   | Qué                                               | Bloquea                        | Valor provisional                                    |
-| --- | ------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
-| 1   | **Problema técnico más difícil de cada producto** | El corazón de los case studies | Redactado desde lo observable en cada web, a revisar |
-| 2   | Año de lanzamiento de cada producto               | Timeline y fichas              | 2025 / 2026 estimados                                |
-| 3   | Nombre del dominio                                | Metadatos, OG, sitemap         | `fernandogarfella.com` en variable de entorno        |
-| 4   | Foto profesional → `public/`                      | Sección About                  | Placeholder                                          |
-| 5   | CV en PDF → `public/cv/`                          | Botón de descarga              | Placeholder                                          |
-| 6   | Capturas/logos de los productos                   | Previews y case studies        | Capturas de las webs públicas                        |
-| 7   | `RESEND_API_KEY`                                  | Envío real del formulario      | El form valida pero no envía                         |
-| 8   | ¿Los repos de los SaaS son públicos?              | Enlaces GitHub ↗               | Se omite el enlace si no                             |
-| 9 | Stack de cada producto y stack propio (backend, herramientas) | Fichas y sección Stack | Vacío; en frontend, solo lo visible en este repo |
-| 10 | URL de LinkedIn y confirmar la de GitHub | Contacto y JSON-LD | LinkedIn vacío; GitHub deducido del remoto |
+| #   | Qué                                                           | Bloquea                        | Valor provisional                                    |
+| --- | ------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
+| 1   | **Problema técnico más difícil de cada producto**             | El corazón de los case studies | Redactado desde lo observable en cada web, a revisar |
+| 2   | Año de lanzamiento de cada producto                           | Timeline y fichas              | 2025 / 2026 estimados                                |
+| 3   | Nombre del dominio                                            | Metadatos, OG, sitemap         | `fernandogarfella.com` en variable de entorno        |
+| 4   | Foto profesional → `public/`                                  | Sección About                  | Placeholder                                          |
+| 5   | CV en PDF → `public/cv/`                                      | Botón de descarga              | Placeholder                                          |
+| 6   | Capturas/logos de los productos                               | Previews y case studies        | Capturas de las webs públicas                        |
+| 7   | `RESEND_API_KEY`                                              | Envío real del formulario      | El form valida pero no envía                         |
+| 8   | ¿Los repos de los SaaS son públicos?                          | Enlaces GitHub ↗               | Se omite el enlace si no                             |
+| 9   | Stack de cada producto y stack propio (backend, herramientas) | Fichas y sección Stack         | Vacío; en frontend, solo lo visible en este repo     |
+| 10  | URL de LinkedIn y confirmar la de GitHub                      | Contacto y JSON-LD             | LinkedIn vacío; GitHub deducido del remoto           |
 
 ---
 

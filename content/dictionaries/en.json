@@ -8,7 +8,10 @@
     "titleBefore": "I design, build and ship ",
     "titleHighlight": "products",
     "titleAfter": " from end to end.",
-    "subtitle": "Three AI micro-SaaS in production. Built solo: from idea to design, from code to deployment and subscriptions."
+    "subtitle": "Three AI micro-SaaS in production. Built solo: from idea to design, from code to deployment and subscriptions.",
+    "availability": "Open to new opportunities",
+    "ctaWork": "View projects",
+    "ctaCv": "Download CV"
   },
   "nav": {
     "skip": "Skip to content",
@@ -24,5 +27,40 @@
     "localTime": "Local time",
     "copyEmail": "Copy email",
     "copiedEmail": "Copied!"
+  },
+  "facts": [
+    "3 products in production",
+    "3 with paid plans",
+    "1 developer, from idea to payment",
+    "Valencia, Spain"
+  ],
+  "work": {
+    "kicker": "Work",
+    "title": "Three products, end to end.",
+    "viewCase": "View case",
+    "plans": "Plans",
+    "free": "Free",
+    "custom": "Custom",
+    "perMonth": "/mo"
+  },
+  "about": {
+    "kicker": "About",
+    "title": "Who is behind it.",
+    "portrait": "Photo coming soon"
+  },
+  "journey": {
+    "kicker": "Journey",
+    "title": "Education and launches.",
+    "education": "Education",
+    "launch": "Launch"
+  },
+  "stack": {
+    "kicker": "Stack",
+    "title": "What I work with."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let's talk.",
+    "lead": "I'm looking for my first opportunity on a team. Write to me."
   }
 }

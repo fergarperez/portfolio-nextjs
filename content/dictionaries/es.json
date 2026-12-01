@@ -8,7 +8,10 @@
     "titleBefore": "Diseño, construyo y lanzo ",
     "titleHighlight": "productos",
     "titleAfter": " de principio a fin.",
-    "subtitle": "Tres micro-SaaS con IA en producción. En solitario: de la idea al diseño, del código al despliegue y a las suscripciones."
+    "subtitle": "Tres micro-SaaS con IA en producción. En solitario: de la idea al diseño, del código al despliegue y a las suscripciones.",
+    "availability": "Disponible para nuevas oportunidades",
+    "ctaWork": "Ver proyectos",
+    "ctaCv": "Descargar CV"
   },
   "nav": {
     "skip": "Saltar al contenido",
@@ -24,5 +27,40 @@
     "localTime": "Hora local",
     "copyEmail": "Copiar email",
     "copiedEmail": "¡Copiado!"
+  },
+  "facts": [
+    "3 productos en producción",
+    "3 con planes de pago",
+    "1 desarrollador, de la idea al cobro",
+    "Valencia, España"
+  ],
+  "work": {
+    "kicker": "Trabajo",
+    "title": "Tres productos, de punta a punta.",
+    "viewCase": "Ver caso",
+    "plans": "Planes",
+    "free": "Gratis",
+    "custom": "A medida",
+    "perMonth": "/mes"
+  },
+  "about": {
+    "kicker": "Sobre mí",
+    "title": "Quién está detrás.",
+    "portrait": "Foto próximamente"
+  },
+  "journey": {
+    "kicker": "Trayectoria",
+    "title": "Formación y lanzamientos.",
+    "education": "Formación",
+    "launch": "Lanzamiento"
+  },
+  "stack": {
+    "kicker": "Stack",
+    "title": "Con qué trabajo."
+  },
+  "contact": {
+    "kicker": "Contacto",
+    "title": "Hablemos.",
+    "lead": "Estoy buscando mi primera oportunidad en un equipo. Escríbeme."
   }
 }
