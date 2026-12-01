@@ -294,7 +294,13 @@ CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-moti
       `projects/{slug}/` (`cover.webp`, `poster.webp`, `demo.mp4`, `demo.webm`, `shot-NN.webp`),
       `cv/` (`cv-es.pdf`, `cv-en.pdf`) y `me/` (`portrait.webp`). Nombres en minúsculas y con
       guiones. Los SVG del scaffold de Next se han eliminado
-- [ ] Guardar los archivos reales en esas carpetas
+- [ ] Guardar los archivos reales en esas carpetas. Hecho hasta ahora (WebP calidad 82, < 50 KB cada uno):
+      `capystudy/{cover,shot-01}.webp` + `logo.svg` · `fitcv/{cover,logo}.webp` ·
+      `reviewreply/{cover,shot-01,logo}.webp`. Los PNG originales están en `source-media/` (en
+      `.gitignore`, no se sirve ni se versiona)
+- [ ] Faltan: vídeos, `cover` de los tres labs y, a ser posible, una captura del _resultado_ del
+      análisis de FitCV. Descartada por incluir cifras no verificables (98 %, 3x, «#1»): la
+      captura antigua de FitCV y la ilustración de marketing de ReviewReply (movidas a `source-media/`)
 
 ---
 
