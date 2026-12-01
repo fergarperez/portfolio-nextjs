@@ -39,6 +39,7 @@ export function Work({
           <WorkRow
             key={project.slug}
             href={`/${lang}/work/${project.slug}`}
+            slug={project.slug}
             index={project.index}
             name={project.name}
             year={project.year}

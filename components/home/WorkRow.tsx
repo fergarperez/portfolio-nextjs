@@ -2,10 +2,11 @@
 
 import type { Route } from "next";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, ViewTransition } from "react";
 
 export type WorkRowProps = {
   href: string;
+  slug: string;
   index: string;
   name: string;
   year: number;
@@ -22,6 +23,7 @@ export type WorkRowProps = {
  */
 export function WorkRow({
   href,
+  slug,
   index,
   name,
   year,
@@ -55,9 +57,11 @@ export function WorkRow({
         className="group relative grid grid-cols-[auto_1fr_auto] items-baseline gap-x-6 gap-y-3 px-1 py-8 sm:py-12 [@media(pointer:coarse)]:my-3 [@media(pointer:coarse)]:rounded-2xl [@media(pointer:coarse)]:bg-ink-800 [@media(pointer:coarse)]:p-6"
       >
         <span className="font-mono text-label text-accent-soft">{index}</span>
-        <h3 className="text-title font-medium transition-transform duration-500 ease-out-expo group-hover:translate-x-4 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-          {name}
-        </h3>
+        <ViewTransition name={`project-${slug}`}>
+          <h3 className="text-title font-medium transition-transform duration-500 ease-out-expo group-hover:translate-x-4 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+            {name}
+          </h3>
+        </ViewTransition>
         <span className="font-mono text-label text-fg-dim">{year}</span>
 
         <p className="col-start-2 max-w-[48ch] text-fg-dim">{tagline}</p>

@@ -69,5 +69,23 @@
     "lead": "Smaller projects with a public repository. The three SaaS above are the main work.",
     "demo": "Demo",
     "code": "Code"
+  },
+  "case": {
+    "back": "Back to home",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "links": "Links",
+    "live": "Live site",
+    "repo": "Code",
+    "problem": "The problem",
+    "approach": "The approach",
+    "decisions": "Technical decisions",
+    "discarded": "Discarded alternative",
+    "business": "Business model",
+    "status": "Current status",
+    "different": "What I'd do differently",
+    "plans": "Plans",
+    "next": "Next project"
   }
 }

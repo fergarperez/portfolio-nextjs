@@ -69,5 +69,23 @@
     "lead": "Proyectos más pequeños con repositorio público. Los tres SaaS de arriba son el trabajo principal.",
     "demo": "Demo",
     "code": "Código"
+  },
+  "case": {
+    "back": "Volver a la home",
+    "role": "Rol",
+    "year": "Año",
+    "stack": "Stack",
+    "links": "Enlaces",
+    "live": "Ver en vivo",
+    "repo": "Código",
+    "problem": "El problema",
+    "approach": "El enfoque",
+    "decisions": "Decisiones técnicas",
+    "discarded": "Alternativa descartada",
+    "business": "Modelo de negocio",
+    "status": "Estado actual",
+    "different": "Qué haría distinto",
+    "plans": "Planes",
+    "next": "Siguiente proyecto"
   }
 }

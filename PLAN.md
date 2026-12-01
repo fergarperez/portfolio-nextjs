@@ -4,7 +4,7 @@
 > El plan completo con la justificación de cada decisión está en
 > `~/.claude/plans/ahora-estas-en-el-lucky-toucan.md`.
 
-**Estado global:** Fases 0 a 3 completadas · siguiente: Fase 4
+**Estado global:** Fases 0 a 4 completadas · siguiente: Fase 5
 **Última actualización:** 2026-12-02
 
 ---
@@ -215,29 +215,36 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 ---
 
-## Fase 4 — Case studies
+## Fase 4 — Case studies ✅
 
 **Objetivo:** la pieza que sustituye a la experiencia laboral. Es lo más importante del sitio.
 **Verificación:** las 6 rutas (3 productos × 2 idiomas) renderizan; el título morfea al navegar.
 
 ### 4.1 Ruta
 
-- [ ] `app/[lang]/work/[slug]/page.tsx` con `generateStaticParams` y `generateMetadata`
-- [ ] `params` es **siempre** una `Promise` en v16 → `const { lang, slug } = await props.params`
+- [x] `app/[lang]/work/[slug]/page.tsx` con `generateStaticParams` y `generateMetadata`
+- [x] `params` es **siempre** una `Promise` en v16 → `const { lang, slug } = await props.params`
 
 ### 4.2 Narrativa (misma para los tres)
 
-- [ ] Problema → Enfoque → **Decisiones técnicas** (cada una con su porqué y la alternativa
+- [x] Problema → Enfoque → **Decisiones técnicas** (cada una con su porqué y la alternativa
       descartada) → **Modelo de negocio** → Estado actual → **Qué haría distinto**
-- [ ] `PricingStrip` con los planes reales: demuestra que el proyecto llega hasta el cobro, no
+- [x] `PricingStrip` con los planes reales: demuestra que el proyecto llega hasta el cobro, no
       hasta la demo
-- [ ] Barra lateral fija: rol, año, stack, enlaces Live ↗ / GitHub ↗
-- [ ] `NextProject` al pie
+- [x] Barra lateral fija: rol, año, stack, enlaces Live ↗ / GitHub ↗
+- [x] `NextProject` al pie
 
 ### 4.3 Transición
 
-- [ ] `<ViewTransition name={`project-${slug}`}>` (importado de `react`) en la fila de Work y en el
+- [x] `<ViewTransition name={`project-${slug}`}>` (importado de `react`) en la fila de Work y en el
       `<h1>` del case study
+
+### Notas de la implementación
+
+- Contenido en `content/case-studies.ts` (ES + EN), con etiquetas en el diccionario (`case`). Las 6 rutas se generan estáticas y responden 200; un slug inexistente da 404.
+- **Pendiente nº 1 (revisar con el autor):** los case studies están redactados a partir del código y la documentación de cada repo, no de tu relato. Solo se rellena _Alternativa descartada_ cuando el propio código la menciona; el resto de decisiones llevan solo el porqué. Los apartados _Qué haría distinto_ salen de limitaciones que el código ya reconoce (comentarios y TODOs).
+- `Project.stack` rellenado desde los `package.json` de los tres repos (cubre el stack de las fichas del pendiente nº 9; el stack propio de la home sigue pendiente). `repoUrl` sigue en `null` hasta confirmar que son públicos (nº 8).
+- `ViewTransition` con `name="project-{slug}"` en la fila de Work y en el `<h1>`. Comprobado el build y las rutas, **no** el morfeo visual en navegador.
 
 ---
 
