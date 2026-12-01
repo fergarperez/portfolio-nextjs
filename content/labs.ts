@@ -1,3 +1,4 @@
+import type { Media } from "@/content/media";
 import type { Localized } from "@/lib/i18n";
 
 export type LabProject = {
@@ -10,6 +11,8 @@ export type LabProject = {
   repoUrl: string | null;
   /** `null` mientras no se confirme la URL de la demo desplegada. */
   demoUrl: string | null;
+  /** Miniatura de la tarjeta; sin ella la tarjeta no muestra imagen. */
+  cover?: Media;
 };
 
 // Proyectos demostrables, secundarios a los tres SaaS: sin case study propio.

@@ -6,6 +6,7 @@ import { CaseSidebar } from "@/components/case/CaseSidebar";
 import { NextProject } from "@/components/case/NextProject";
 import { PricingStrip } from "@/components/case/PricingStrip";
 import { Kicker } from "@/components/ui/Kicker";
+import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies } from "@/content/case-studies";
 import { getProject, projects } from "@/content/projects";
@@ -62,10 +63,32 @@ export default async function CaseStudyPage(
         </p>
       </header>
 
+      {project.cover && (
+        <div className="shell pb-16">
+          <ProjectMedia
+            media={project.cover}
+            lang={lang}
+            priority
+            sizes="(min-width: 1440px) 1280px, 100vw"
+          />
+        </div>
+      )}
+
       <div className="shell grid gap-12 pb-24 lg:grid-cols-[1fr_20rem] lg:gap-20">
         <div className="flex flex-col gap-20">
           <Block title={labels.problem}>{study.problem[lang]}</Block>
           <Block title={labels.approach}>{study.approach[lang]}</Block>
+
+          {project.gallery && project.gallery.length > 0 && (
+            <Reveal>
+              <Kicker className="mb-4">{labels.gallery}</Kicker>
+              <div className="flex flex-col gap-6">
+                {project.gallery.map((media) => (
+                  <ProjectMedia key={media.src} media={media} lang={lang} />
+                ))}
+              </div>
+            </Reveal>
+          )}
 
           <Reveal>
             <Kicker className="mb-8">{labels.decisions}</Kicker>

@@ -40,6 +40,16 @@ export function Work({
             key={project.slug}
             href={`/${lang}/work/${project.slug}`}
             slug={project.slug}
+            cover={
+              project.cover?.type === "image"
+                ? {
+                    src: project.cover.src,
+                    width: project.cover.width,
+                    height: project.cover.height,
+                    alt: project.cover.alt[lang],
+                  }
+                : undefined
+            }
             index={project.index}
             name={project.name}
             year={project.year}

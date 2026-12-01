@@ -1,3 +1,4 @@
+import { image, type Media } from "@/content/media";
 import type { Localized } from "@/lib/i18n";
 
 export type Plan = {
@@ -30,6 +31,10 @@ export type Project = {
   repoUrl: string | null;
   /** Solo cifras ya publicadas en la web del producto. Nunca estimaciones. */
   metrics: Metric[];
+  /** Portada: hero del case study, preview de Work y OG. */
+  cover?: Media;
+  /** Capturas adicionales del case study. */
+  gallery?: Media[];
 };
 
 const same = (value: string): Localized => ({ es: value, en: value });
@@ -87,6 +92,16 @@ export const projects: Project[] = [
       "Zod",
     ],
     repoUrl: null,
+    cover: image("capystudy", "cover.webp", [1919, 912], {
+      es: "Panel «Tus apuntes» de CapyStudy con el cupo mensual, la zona para subir un PDF y un apunte ya generado.",
+      en: "CapyStudy “Your notes” dashboard with the monthly quota, the PDF upload area and an already generated note.",
+    }),
+    gallery: [
+      image("capystudy", "shot-01.webp", [1185, 653], {
+        es: "Página de inicio de CapyStudy: «Convierte tus apuntes en material de estudio en segundos», con una tarjeta de ejemplo con resumen, test y flashcard.",
+        en: "CapyStudy landing page: “Turn your notes into study material in seconds”, with a sample card showing a summary, a quiz and a flashcard.",
+      }),
+    ],
     metrics: [
       {
         value: same("+100"),
@@ -152,6 +167,10 @@ export const projects: Project[] = [
       "Framer Motion",
     ],
     repoUrl: null,
+    cover: image("fitcv", "cover.webp", [1259, 675], {
+      es: "Página de inicio de FitCV con el formulario para subir el CV en PDF y pegar la oferta de trabajo.",
+      en: "FitCV landing page with the form to upload a PDF résumé and paste the job posting.",
+    }),
     metrics: [],
   },
   {
@@ -204,6 +223,16 @@ export const projects: Project[] = [
       "Chrome Extension",
     ],
     repoUrl: null,
+    cover: image("reviewreply", "cover.webp", [1313, 731], {
+      es: "Panel de ReviewReply con la calificación de la reseña, el tono de respuesta y el texto de la reseña.",
+      en: "ReviewReply dashboard with the review rating, the reply tone and the review text.",
+    }),
+    gallery: [
+      image("reviewreply", "shot-01.webp", [1415, 671], {
+        es: "Página de inicio de ReviewReply con una demostración de respuesta generada para una reseña.",
+        en: "ReviewReply landing page with a demo of a reply generated for a review.",
+      }),
+    ],
     metrics: [],
   },
 ];

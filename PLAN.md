@@ -248,7 +248,7 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 ---
 
-## Fase 4b — Imágenes y vídeo de los proyectos
+## Fase 4b — Imágenes y vídeo de los proyectos (código listo · faltan archivos)
 
 **Objetivo:** enseñar los productos funcionando, no solo describirlos.
 **Verificación:** sin archivos, el sitio se ve exactamente igual que ahora; con archivos, nada rompe
@@ -256,26 +256,26 @@ CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-moti
 
 ### 4b.1 Modelo de datos
 
-- [ ] Tipo `Media` opcional en `content/projects.ts` (y en `content/labs.ts`):
+- [x] Tipo `Media` opcional en `content/projects.ts` (y en `content/labs.ts`):
       `{ type: "image" | "video", src, poster?, width, height, alt: Localized }`
-- [ ] Campos separados: `cover` (hero del case study, preview de Work, OG) y `gallery`
+- [x] Campos separados: `cover` (hero del case study, preview de Work, OG) y `gallery`
       (capturas ligadas a una decisión técnica)
 
 ### 4b.2 Componente
 
-- [ ] `components/ui/ProjectMedia` — `next/image` para imágenes (AVIF/WebP, `sizes`,
+- [x] `components/ui/ProjectMedia` — `next/image` para imágenes (AVIF/WebP, `sizes`,
       `width`/`height` fijos para evitar CLS)
-- [ ] Vídeo: `<video muted loop playsinline preload="none">` con `poster`, carga perezosa por
+- [x] Vídeo: `<video muted loop playsinline preload="none">` con `poster`, carga perezosa por
       `IntersectionObserver`, `autoplay` solo si no hay `prefers-reduced-motion` (si lo hay, se
       queda el póster con botón de reproducir). Sin JS: póster estático
-- [ ] Marco consistente con el sistema de diseño (borde `line`, radio, `ink-800` de fondo)
+- [x] Marco consistente con el sistema de diseño (borde `line`, radio, `ink-800` de fondo)
 
 ### 4b.3 Dónde se usa
 
-- [ ] Hero del case study, bajo el `<h1>`
-- [ ] Preview del hover en Work (sustituye a la tipográfica; en táctil, imagen visible en la tarjeta)
+- [x] Hero del case study, bajo el `<h1>`
+- [x] Preview del hover en Work (sustituye a la tipográfica; en táctil, imagen visible en la tarjeta)
 - [ ] Capturas junto a cada decisión técnica
-- [ ] Miniatura en las tarjetas de _Más proyectos_
+- [x] Miniatura en las tarjetas de _Más proyectos_
 - [ ] Reutilizar `cover` como base de `opengraph-image` (Fase 6)
 
 ### 4b.4 Reglas y presupuesto
@@ -301,6 +301,16 @@ CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-moti
 - [ ] Faltan: vídeos, `cover` de los tres labs y, a ser posible, una captura del _resultado_ del
       análisis de FitCV. Descartada por incluir cifras no verificables (98 %, 3x, «#1»): la
       captura antigua de FitCV y la ilustración de marketing de ReviewReply (movidas a `source-media/`)
+
+### Notas de la implementación (código)
+
+- `content/media.ts` (tipo `Media`, helper `image()`), `components/ui/ProjectMedia.tsx` y `components/ui/VideoPlayer.tsx`. `Project` y `LabProject` aceptan `cover` y, el primero, `gallery`.
+- El marco respeta la proporción real del archivo (sin recortes ni CLS); con `ratio` fuerza una fija y recorta desde arriba. En el hero del case study la imagen es `eager` con `fetchPriority="high"` (no `priority`, deprecado en v16).
+- Work: la preview del cursor lleva la portada; en táctil la fila muestra la imagen. Case study: portada bajo el título y sección _Capturas_ con la galería. Más proyectos: miniatura solo si el lab tiene `cover`.
+- Con `cover`: capystudy, fitcv y reviewreply. `gallery`: capystudy y reviewreply (1 captura). Sin archivo, no se pinta nada.
+- **Capturas junto a cada decisión técnica: pendiente.** No hay capturas que ilustren una decisión concreta; la galería va como sección propia.
+- **`VideoPlayer` sin probar**: aún no hay ningún vídeo. Reproduce solo al ser visible, pausa al salir, no arranca con reduced-motion y lleva botón play/pausa.
+- Reutilizar `cover` en `opengraph-image` queda para la Fase 6.
 
 ---
 

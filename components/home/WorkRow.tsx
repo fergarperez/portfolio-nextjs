@@ -1,10 +1,15 @@
 "use client";
 
 import type { Route } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, ViewTransition } from "react";
 
+type Cover = { src: string; width: number; height: number; alt: string };
+
 export type WorkRowProps = {
+  /** Portada: preview al pasar el ratón y tarjeta visible en táctil. */
+  cover?: Cover;
   href: string;
   slug: string;
   index: string;
@@ -23,6 +28,7 @@ export type WorkRowProps = {
  */
 export function WorkRow({
   href,
+  cover,
   slug,
   index,
   name,
@@ -73,12 +79,33 @@ export function WorkRow({
         </span>
         <span className="sr-only">{viewCase}</span>
 
+        {cover && (
+          <Image
+            src={cover.src}
+            width={cover.width}
+            height={cover.height}
+            alt={cover.alt}
+            sizes="100vw"
+            className="col-span-3 mt-3 hidden aspect-[16/10] w-full rounded-xl border border-line object-cover object-top [@media(pointer:coarse)]:block"
+          />
+        )}
+
         {/* Preview anclada al cursor: solo ratón */}
         <div
           aria-hidden
           className="pointer-events-none absolute z-20 hidden w-64 -translate-x-1/2 -translate-y-[110%] rounded-2xl border border-line bg-ink-800 p-5 opacity-0 shadow-2xl shadow-black/60 transition-opacity duration-200 group-hover:opacity-100 [@media(pointer:fine)]:block"
           style={{ left: "var(--px, 50%)", top: "var(--py, 0px)" }}
         >
+          {cover && (
+            <Image
+              src={cover.src}
+              width={cover.width}
+              height={cover.height}
+              alt=""
+              sizes="256px"
+              className="mb-4 aspect-[16/10] w-full rounded-lg border border-line object-cover object-top"
+            />
+          )}
           <p className="font-mono text-label text-accent-soft uppercase">
             {index} · {name}
           </p>

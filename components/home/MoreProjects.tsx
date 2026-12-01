@@ -1,4 +1,5 @@
 import { Kicker } from "@/components/ui/Kicker";
+import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { Reveal } from "@/components/ui/Reveal";
 import { labs } from "@/content/labs";
 import type { Dictionary } from "@/lib/dictionaries";
@@ -29,6 +30,14 @@ export function MoreProjects({
             <li key={lab.slug}>
               <Reveal delay={i * 100} className="h-full">
                 <article className="flex h-full flex-col gap-5 rounded-2xl border border-line bg-ink-800 p-6">
+                  {lab.cover && (
+                    <ProjectMedia
+                      media={lab.cover}
+                      lang={lang}
+                      ratio="16 / 10"
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                    />
+                  )}
                   <h3 className="text-heading font-medium">{lab.name}</h3>
                   <p className="text-fg-dim">{lab.description[lang]}</p>
                   <ul className="mt-auto flex flex-wrap gap-2 pt-2">
