@@ -180,6 +180,7 @@ Fuentes vía `next/font/google`: `Geist` (UI) · `Instrument_Serif` _italic_ (de
 
 - `Reveal` solo oculta (`data-reveal="pending"`) lo que está fuera de pantalla tras hidratar; sin JS o con reduced-motion todo se ve.
 - `Cursor` oculta el cursor del sistema únicamente cuando se activa (`html[data-cursor="on"]`).
+- **Header actualizado:** enlaces Trabajo · Más proyectos · Sobre mí, botón CTA «Hablemos» (→ `#contact`; pasará a _Descargar CV_ si se prefiere cuando exista el PDF), resaltado de la sección activa con `IntersectionObserver` (solo en la home, `aria-current="location"`) y menú hamburguesa por debajo de 768 px (`aria-expanded`/`aria-controls`, Escape lo cierra y devuelve el foco, se cierra al navegar). No se ha probado en navegador.
 - Nav y Footer reciben sus textos del diccionario (`nav`, `footer`); los enlaces apuntan a `#work`, `#about` y `#contact`, que se crean en la Fase 3. `<main id="main">` es el destino del `SkipLink`.
 - `npm run lint` y `npm run build` pasan. Pendiente de comprobar a mano en navegador: Tab, cambio de idioma y cursor.
 

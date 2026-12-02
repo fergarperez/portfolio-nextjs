@@ -20,7 +20,11 @@
     "language": "Language",
     "work": "Work",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "more": "More projects",
+    "cta": "Let's talk",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "footer": {
     "rights": "All rights reserved.",

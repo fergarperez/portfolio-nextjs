@@ -67,11 +67,14 @@ export default async function RootLayout({
           homeLabel={nav.home}
           mainLabel={nav.main}
           localeLabel={nav.language}
+          menuLabel={nav.menu}
+          closeLabel={nav.closeMenu}
           links={[
-            { href: `/${lang}#work`, label: nav.work },
-            { href: `/${lang}#about`, label: nav.about },
-            { href: `/${lang}#contact`, label: nav.contact },
+            { id: "work", label: nav.work },
+            { id: "more", label: nav.more },
+            { id: "about", label: nav.about },
           ]}
+          cta={{ id: "contact", label: nav.cta }}
         />
         {children}
         <Footer

@@ -20,7 +20,11 @@
     "language": "Idioma",
     "work": "Trabajo",
     "about": "Sobre mí",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "more": "Más proyectos",
+    "cta": "Hablemos",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
