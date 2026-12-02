@@ -23,8 +23,8 @@ export type WorkRowProps = {
 };
 
 /**
- * Fila editorial. Con ratón: el título se desplaza y una preview sigue al cursor.
- * En táctil la preview no existe y la fila muestra la descripción como tarjeta.
+ * Fila editorial con la portada siempre visible. Con ratón: el título se desplaza, la
+ * imagen hace zoom y una preview con los planes sigue al cursor.
  */
 export function WorkRow({
   href,
@@ -60,52 +60,51 @@ export function WorkRow({
         ref={row}
         href={href as Route}
         onPointerMove={onMove}
-        className="group relative grid grid-cols-[auto_1fr_auto] items-baseline gap-x-6 gap-y-3 px-1 py-8 sm:py-12 [@media(pointer:coarse)]:my-3 [@media(pointer:coarse)]:rounded-2xl [@media(pointer:coarse)]:bg-ink-800 [@media(pointer:coarse)]:p-6"
+        className="group relative grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-6 px-1 py-8 sm:py-12 md:grid-cols-[auto_1fr_minmax(0,22rem)] lg:grid-cols-[auto_1fr_minmax(0,28rem)]"
       >
-        <span className="font-mono text-label text-accent-soft">{index}</span>
-        <ViewTransition name={`project-${slug}`}>
-          <h3 className="text-title font-medium transition-transform duration-500 ease-out-expo group-hover:translate-x-4 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-            {name}
-          </h3>
-        </ViewTransition>
-        <span className="font-mono text-label text-fg-dim">{year}</span>
-
-        <p className="col-start-2 max-w-[48ch] text-fg-dim">{tagline}</p>
-        <span
-          aria-hidden
-          className="col-start-3 text-heading text-fg-dim transition-colors group-hover:text-accent"
-        >
-          ↗
+        <span className="pt-3 font-mono text-label text-accent-soft">
+          {index}
         </span>
-        <span className="sr-only">{viewCase}</span>
+
+        <div className="flex flex-col gap-3">
+          <ViewTransition name={`project-${slug}`}>
+            <h3 className="text-title font-medium transition-transform duration-500 ease-out-expo group-hover:translate-x-4 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+              {name}
+            </h3>
+          </ViewTransition>
+          <p className="max-w-[48ch] text-fg-dim">{tagline}</p>
+          <p className="mt-2 flex items-center gap-4 font-mono text-label text-fg-dim">
+            <span>{year}</span>
+            <span
+              aria-hidden
+              className="text-heading transition-colors group-hover:text-accent"
+            >
+              ↗
+            </span>
+            <span className="sr-only">{viewCase}</span>
+          </p>
+        </div>
 
         {cover && (
-          <Image
-            src={cover.src}
-            width={cover.width}
-            height={cover.height}
-            alt={cover.alt}
-            sizes="100vw"
-            className="col-span-3 mt-3 hidden aspect-[16/10] w-full rounded-xl border border-line object-cover object-top [@media(pointer:coarse)]:block"
-          />
-        )}
-
-        {/* Preview anclada al cursor: solo ratón */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute z-20 hidden w-64 -translate-x-1/2 -translate-y-[110%] rounded-2xl border border-line bg-ink-800 p-5 opacity-0 shadow-2xl shadow-black/60 transition-opacity duration-200 group-hover:opacity-100 [@media(pointer:fine)]:block"
-          style={{ left: "var(--px, 50%)", top: "var(--py, 0px)" }}
-        >
-          {cover && (
+          <div className="col-span-2 overflow-hidden rounded-xl border border-line bg-ink-800 md:col-span-1 md:col-start-3 md:row-start-1">
             <Image
               src={cover.src}
               width={cover.width}
               height={cover.height}
-              alt=""
-              sizes="256px"
-              className="mb-4 aspect-[16/10] w-full rounded-lg border border-line object-cover object-top"
+              alt={cover.alt}
+              sizes="(min-width: 1024px) 448px, (min-width: 768px) 352px, 100vw"
+              quality={90}
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
-          )}
+          </div>
+        )}
+
+        {/* Preview anclada al cursor (solo ratón): planes, la imagen ya está en la fila */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute z-20 hidden w-60 -translate-x-1/2 -translate-y-[110%] rounded-2xl border border-line bg-ink-800 p-5 opacity-0 shadow-2xl shadow-black/60 transition-opacity duration-200 group-hover:opacity-100 [@media(pointer:fine)]:block"
+          style={{ left: "var(--px, 50%)", top: "var(--py, 0px)" }}
+        >
           <p className="font-mono text-label text-accent-soft uppercase">
             {index} · {name}
           </p>

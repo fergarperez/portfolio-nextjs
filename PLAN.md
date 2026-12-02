@@ -310,6 +310,8 @@ CLS ni el objetivo de Lighthouse; el vídeo se detiene con `prefers-reduced-moti
 - Con `cover`: capystudy, fitcv y reviewreply. `gallery`: capystudy y reviewreply (1 captura). Sin archivo, no se pinta nada.
 - **Capturas junto a cada decisión técnica: pendiente.** No hay capturas que ilustren una decisión concreta; la galería va como sección propia.
 - **`VideoPlayer` sin probar**: aún no hay ningún vídeo. Reproduce solo al ser visible, pausa al salir, no arranca con reduced-motion y lleva botón play/pausa.
+- **Nitidez:** `next/image` recomprime a calidad 75 por defecto (y en v16 solo sirve las calidades de `images.qualities`). Ahora `next.config.ts` permite `[75, 90]`, `ProjectMedia` y las filas de Work piden `quality={90}`, y los WebP se regeneraron desde `source-media/` a calidad 95 (48–78 KB). Para más nitidez, capturar a 2x y recortar a la zona relevante (el texto de una pantalla completa queda diminuto al reducirla).
+- **Work:** la portada es ahora siempre visible en cada fila (columna derecha en escritorio, bajo el texto en móvil) con zoom suave al hover. La preview del cursor solo muestra los planes.
 - Reutilizar `cover` en `opengraph-image` queda para la Fase 6.
 
 ---

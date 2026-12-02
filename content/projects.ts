@@ -48,7 +48,7 @@ export const projects: Project[] = [
     index: "01",
     name: "CapyStudy",
     url: "https://capystudy.com",
-    year: 2025,
+    year: 2026,
     tagline: {
       es: "Convierte apuntes en material de estudio con IA.",
       en: "Turns class notes into study material with AI.",

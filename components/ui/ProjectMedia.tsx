@@ -40,6 +40,7 @@ export function ProjectMedia({
           height={media.height}
           alt={alt}
           sizes={sizes}
+          quality={90}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           className="size-full object-cover object-top"
