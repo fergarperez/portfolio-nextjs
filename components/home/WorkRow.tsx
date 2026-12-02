@@ -94,7 +94,7 @@ export function WorkRow({
               alt={cover.alt}
               sizes="(min-width: 1024px) 448px, (min-width: 768px) 352px, 100vw"
               quality={90}
-              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="h-auto w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
         )}
