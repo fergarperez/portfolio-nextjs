@@ -1,0 +1,27 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Capy, la mascota de CapyStudy">
+  <ellipse cx="100" cy="150" rx="70" ry="34" fill="#E8DCC7" opacity="0.5" />
+
+  <ellipse cx="100" cy="118" rx="66" ry="52" fill="#C99B6A" />
+  <ellipse cx="100" cy="128" rx="66" ry="40" fill="#D9AE7C" />
+
+  <ellipse cx="52" cy="78" rx="16" ry="15" fill="#C99B6A" />
+  <ellipse cx="148" cy="78" rx="16" ry="15" fill="#C99B6A" />
+  <ellipse cx="52" cy="80" rx="9" ry="8" fill="#8B5E3C" />
+  <ellipse cx="148" cy="80" rx="9" ry="8" fill="#8B5E3C" />
+
+  <ellipse cx="100" cy="98" rx="58" ry="46" fill="#D9AE7C" />
+
+  <ellipse cx="100" cy="118" rx="34" ry="24" fill="#EFD9B4" />
+
+  <ellipse cx="76" cy="92" rx="6.5" ry="8" fill="#4A3B31" />
+  <ellipse cx="124" cy="92" rx="6.5" ry="8" fill="#4A3B31" />
+  <circle cx="78" cy="89" r="2" fill="#FDF6E3" />
+  <circle cx="126" cy="89" r="2" fill="#FDF6E3" />
+
+  <ellipse cx="100" cy="112" rx="14" ry="9" fill="#4A3B31" />
+  <ellipse cx="94" cy="110" rx="3" ry="2.2" fill="#3A2C24" />
+  <ellipse cx="106" cy="110" rx="3" ry="2.2" fill="#3A2C24" />
+
+  <ellipse cx="60" cy="140" rx="10" ry="16" fill="#C99B6A" />
+  <ellipse cx="140" cy="140" rx="10" ry="16" fill="#C99B6A" />
+</svg>

@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Fernando Garfella · Desarrollador full-stack",
+    "description": "Tres micro-SaaS con IA en producción, construidos en solitario: de la idea al diseño, del código al despliegue y a las suscripciones."
+  },
+  "hero": {
+    "kicker": "Desarrollador full-stack · Valencia, España",
+    "titleBefore": "Diseño, construyo y lanzo ",
+    "titleHighlight": "productos",
+    "titleAfter": " de principio a fin.",
+    "subtitle": "Tres micro-SaaS con IA en producción. En solitario: de la idea al diseño, del código al despliegue y a las suscripciones.",
+    "availability": "Disponible para nuevas oportunidades",
+    "ctaWork": "Ver proyectos",
+    "ctaCv": "Descargar CV"
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "home": "Fernando Garfella, inicio",
+    "main": "Principal",
+    "language": "Idioma",
+    "work": "Trabajo",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "more": "Más proyectos",
+    "cta": "Hablemos",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "localTime": "Hora local",
+    "copyEmail": "Copiar email",
+    "copiedEmail": "¡Copiado!"
+  },
+  "facts": [
+    "3 productos en producción",
+    "3 con planes de pago",
+    "1 desarrollador, de la idea al cobro",
+    "Valencia, España"
+  ],
+  "work": {
+    "kicker": "Trabajo",
+    "title": "Tres productos, de punta a punta.",
+    "viewCase": "Ver caso",
+    "plans": "Planes",
+    "free": "Gratis",
+    "custom": "A medida",
+    "perMonth": "/mes"
+  },
+  "about": {
+    "kicker": "Sobre mí",
+    "title": "Quién está detrás.",
+    "portrait": "Foto próximamente"
+  },
+  "journey": {
+    "kicker": "Trayectoria",
+    "title": "Formación y lanzamientos.",
+    "education": "Formación",
+    "launch": "Lanzamiento"
+  },
+  "stack": {
+    "kicker": "Stack",
+    "title": "Con qué trabajo."
+  },
+  "contact": {
+    "kicker": "Contacto",
+    "title": "Hablemos.",
+    "lead": "Estoy buscando mi primera oportunidad en un equipo. Escríbeme."
+  },
+  "more": {
+    "kicker": "Más proyectos",
+    "title": "Y tres más, para ver el código.",
+    "lead": "Proyectos más pequeños con repositorio público. Los tres SaaS de arriba son el trabajo principal.",
+    "demo": "Demo",
+    "code": "Código"
+  },
+  "case": {
+    "back": "Volver a la home",
+    "role": "Rol",
+    "year": "Año",
+    "stack": "Stack",
+    "links": "Enlaces",
+    "live": "Ver en vivo",
+    "repo": "Código",
+    "problem": "El problema",
+    "approach": "El enfoque",
+    "decisions": "Decisiones técnicas",
+    "discarded": "Alternativa descartada",
+    "business": "Modelo de negocio",
+    "status": "Estado actual",
+    "different": "Qué haría distinto",
+    "plans": "Planes",
+    "next": "Siguiente proyecto",
+    "gallery": "Capturas"
+  },
+  "form": {
+    "title": "O escríbeme desde aquí",
+    "name": "Nombre",
+    "email": "Email",
+    "message": "Mensaje",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "Mensaje enviado. Gracias, te responderé en cuanto pueda.",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Introduce un email válido.",
+      "tooShort": "Cuéntame un poco más (mínimo 10 caracteres).",
+      "tooLong": "Es demasiado largo."
+    },
+    "failure": {
+      "unavailable": "El formulario no está disponible ahora mismo. Escríbeme directamente por email.",
+      "failed": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por email."
+    }
+  }
+}

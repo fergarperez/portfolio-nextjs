@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Fernando Garfella · Full-stack developer",
+    "description": "Three AI micro-SaaS in production, built solo: from idea to design, from code to deployment and subscriptions."
+  },
+  "hero": {
+    "kicker": "Full-stack developer · Valencia, Spain",
+    "titleBefore": "I design, build and ship ",
+    "titleHighlight": "products",
+    "titleAfter": " from end to end.",
+    "subtitle": "Three AI micro-SaaS in production. Built solo: from idea to design, from code to deployment and subscriptions.",
+    "availability": "Open to new opportunities",
+    "ctaWork": "View projects",
+    "ctaCv": "Download CV"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Fernando Garfella, home",
+    "main": "Main",
+    "language": "Language",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "more": "More projects",
+    "cta": "Let's talk",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "localTime": "Local time",
+    "copyEmail": "Copy email",
+    "copiedEmail": "Copied!"
+  },
+  "facts": [
+    "3 products in production",
+    "3 with paid plans",
+    "1 developer, from idea to payment",
+    "Valencia, Spain"
+  ],
+  "work": {
+    "kicker": "Work",
+    "title": "Three products, end to end.",
+    "viewCase": "View case",
+    "plans": "Plans",
+    "free": "Free",
+    "custom": "Custom",
+    "perMonth": "/mo"
+  },
+  "about": {
+    "kicker": "About",
+    "title": "Who is behind it.",
+    "portrait": "Photo coming soon"
+  },
+  "journey": {
+    "kicker": "Journey",
+    "title": "Education and launches.",
+    "education": "Education",
+    "launch": "Launch"
+  },
+  "stack": {
+    "kicker": "Stack",
+    "title": "What I work with."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let's talk.",
+    "lead": "I'm looking for my first opportunity on a team. Write to me."
+  },
+  "more": {
+    "kicker": "More projects",
+    "title": "Three more, to see the code.",
+    "lead": "Smaller projects with a public repository. The three SaaS above are the main work.",
+    "demo": "Demo",
+    "code": "Code"
+  },
+  "case": {
+    "back": "Back to home",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "links": "Links",
+    "live": "Live site",
+    "repo": "Code",
+    "problem": "The problem",
+    "approach": "The approach",
+    "decisions": "Technical decisions",
+    "discarded": "Discarded alternative",
+    "business": "Business model",
+    "status": "Current status",
+    "different": "What I'd do differently",
+    "plans": "Plans",
+    "next": "Next project",
+    "gallery": "Screenshots"
+  },
+  "form": {
+    "title": "Or write to me from here",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent. Thank you, I'll reply as soon as I can.",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "tooShort": "Tell me a bit more (at least 10 characters).",
+      "tooLong": "This is too long."
+    },
+    "failure": {
+      "unavailable": "The form isn't available right now. Please email me directly.",
+      "failed": "The message couldn't be sent. Try again or email me directly."
+    }
+  }
+}
